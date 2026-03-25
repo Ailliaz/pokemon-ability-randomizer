@@ -7,39 +7,35 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "electron:preview": "vite build && electron .",
-    "dist": "vite build && electron-builder"
+    "dist:electron": "vite build && electron-builder",
+    "dist:neu": "vite build && neu build",
+    "dist": "npm run dist:neu"
   },
-  "dependencies": {
+  "devDependencies": {
     "@fontsource/inter": "^5.2.8",
     "@fontsource/luckiest-guy": "^5.2.8",
     "@fontsource/nunito": "^5.2.7",
+    "@neutralinojs/neu": "^11.7.0",
     "@reduxjs/toolkit": "^2.11.2",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "react-redux": "^9.2.0"
-  },
-  "devDependencies": {
     "@vitejs/plugin-react": "^6.0.1",
     "electron": "^41.0.4",
     "electron-builder": "^26.8.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-redux": "^9.2.0",
     "vite": "^8.0.2"
   },
   "build": {
     "appId": "com.pokemon.ability-randomizer",
     "productName": "Pokemon Ability Randomizer",
+    "npmRebuild": false,
     "files": [
-      "dist/**/*",
-      "electron/**/*"
+      "webapp/**/*",
+      "electron/**/*",
+      "!**/node_modules/**"
     ],
-    "win": {
-      "target": "nsis"
-    },
-    "linux": {
-      "target": "AppImage"
-    },
-    "mac": {
-      "target": "dmg"
-    }
+    "win": { "target": "nsis" },
+    "linux": { "target": "AppImage" },
+    "mac": { "target": "dmg" }
   }
 }

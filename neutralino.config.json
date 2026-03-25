@@ -1,0 +1,32 @@
+{
+  "applicationId": "com.pokemon.ability-randomizer",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "port": 0,
+  "documentRoot": "/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "logging": { "enabled": false },
+  "nativeBlockList": [],
+  "modes": {
+    "window": {
+      "title": "Pokemon Ability Randomizer",
+      "width": 1280,
+      "height": 860,
+      "minWidth": 400,
+      "minHeight": 600,
+      "center": true,
+      "resizable": true
+    }
+  },
+  "cli": {
+    "binaryName": "pokemon-ability-randomizer",
+    "resourcesPath": "/webapp/",
+    "extensionsPath": "/extensions/",
+    "clientLibrary": "/neutralino.js",
+    "binaryVersion": "5.5.0",
+    "clientVersion": "5.3.0"
+  }
+}

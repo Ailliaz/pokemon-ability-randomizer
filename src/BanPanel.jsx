@@ -2,11 +2,12 @@ import { useState, useMemo } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { toggleBan, clearBanned } from './store/abilitiesSlice'
 import abilitiesData from './data/abilities.json'
+import { DOUBLES_ONLY } from './data/constants.js'
 import './BanPanel.css'
 
 const ALL_ABILITIES = Object.keys(abilitiesData.abilities).sort()
 
-export default function BanPanel() {
+export default function BanPanel({ format }) {
   const dispatch = useDispatch()
   const banned = useSelector(s => s.abilities.banned)
   const bannedSet = useMemo(() => new Set(banned), [banned])
@@ -16,8 +17,11 @@ export default function BanPanel() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase().replace(/\s+/g, '-')
-    return q ? ALL_ABILITIES.filter(name => name.includes(q)) : ALL_ABILITIES
-  }, [search])
+    const byFormat = format === 'singles'
+      ? ALL_ABILITIES.filter(n => !DOUBLES_ONLY.has(n))
+      : ALL_ABILITIES
+    return q ? byFormat.filter(name => name.includes(q)) : byFormat
+  }, [search, format])
 
   return (
     <div className="ban-panel">

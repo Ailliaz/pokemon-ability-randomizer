@@ -7,6 +7,7 @@ import {
 import './App.css'
 import BanPanel from './BanPanel.jsx'
 import abilitiesData from './data/abilities.json'
+import { DOUBLES_ONLY } from './data/constants.js'
 import pokemonLogoImg from './assets/pokemon-logo.svg'
 
 const luxuryBallImg = './luxury-ball.png'
@@ -48,8 +49,19 @@ function fisherYates(arr) {
   return a
 }
 
-function pickAbilities(gen, count, excluded) {
-  const pool = (abilitiesData.generations[gen] ?? []).filter(n => !excluded.has(n))
+
+function getCumulativePool(gen) {
+  const idx = GENERATIONS.findIndex(g => g.value === gen)
+  const gens = GENERATIONS.slice(0, idx + 1).map(g => g.value)
+  return gens.flatMap(g => abilitiesData.generations[g] ?? [])
+}
+
+function pickAbilities(gen, count, excluded, format) {
+  const pool = getCumulativePool(gen).filter(n => {
+    if (excluded.has(n)) return false
+    if (format === 'singles') return !DOUBLES_ONLY.has(n)
+    return true
+  })
   if (pool.length < count) throw new Error(
     `Only ${pool.length} abilities available in this generation (requested ${count})`
   )
@@ -65,7 +77,6 @@ function AbilityCard({ ability, onReroll }) {
     <div className={`card ${open ? 'card--open' : ''}`} onClick={() => setOpen(o => !o)}>
       <div className="ability-title-row">
         <h3 className="ability-name">{ability.name.replace(/-/g, ' ')}</h3>
-        {ability.isHidden && <span className="hidden-badge">Hidden Ability</span>}
       </div>
       <button
         className="reroll-btn"
@@ -105,19 +116,20 @@ export default function App() {
   const [results, setResults] = useState([])
   const [count, setCount] = useState(3)
   const [gen, setGen] = useState(GENERATIONS[GENERATIONS.length - 1].value)
+  const [format, setFormat] = useState('singles')
   const [error, setError] = useState(null)
 
   const randomize = useCallback(() => {
     setError(null)
     try {
       const excluded = new Set([...banned, ...(rememberRolled ? history : [])])
-      const rolls = pickAbilities(gen, count, excluded)
+      const rolls = pickAbilities(gen, count, excluded, format)
       if (rememberRolled) dispatch(addToHistory(rolls.map(r => r.ability.name)))
       setResults(rolls)
     } catch (e) {
       setError(e.message)
     }
-  }, [count, gen, banned, rememberRolled, history, dispatch])
+  }, [count, gen, format, banned, rememberRolled, history, dispatch])
 
   const reroll = useCallback((index) => {
     try {
@@ -125,13 +137,13 @@ export default function App() {
         .filter((_, i) => i !== index)
         .map(r => r.ability.name)
       const excluded = new Set([...banned, ...(rememberRolled ? history : []), ...otherNames])
-      const [result] = pickAbilities(gen, 1, excluded)
+      const [result] = pickAbilities(gen, 1, excluded, format)
       if (rememberRolled) dispatch(addToHistory([result.ability.name]))
       setResults(prev => prev.map((r, i) => i === index ? result : r))
     } catch (e) {
       setError(e.message)
     }
-  }, [results, banned, rememberRolled, history, gen, dispatch])
+  }, [results, banned, rememberRolled, history, gen, format, dispatch])
 
   return (
     <div className="app">
@@ -167,6 +179,15 @@ export default function App() {
           {GENERATIONS.map(g => (
             <option key={g.value} value={g.value}>{g.label}</option>
           ))}
+        </select>
+
+        <select
+          className="gen-select"
+          value={format}
+          onChange={e => setFormat(e.target.value)}
+        >
+          <option value="singles">Singles</option>
+          <option value="doubles">Doubles</option>
         </select>
 
         <label className="count-label">
@@ -218,7 +239,7 @@ export default function App() {
         </button>
       </div>}
 
-      <BanPanel />
+      <BanPanel format={format} />
 
       {error && <p className="error">{error}</p>}
 

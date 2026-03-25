@@ -16,7 +16,7 @@ function createWindow() {
     title: 'Pokemon Ability Randomizer',
   })
 
-  win.loadFile(path.join(__dirname, '../dist/index.html'))
+  win.loadFile(path.join(__dirname, '../webapp/index.html'))
 }
 
 app.whenReady().then(createWindow)
