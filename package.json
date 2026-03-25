@@ -1,0 +1,45 @@
+{
+  "name": "pokemon-ability-randomizer",
+  "version": "1.0.0",
+  "description": "Randomize Pokemon abilities by generation with ban list and roll history",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:preview": "vite build && electron .",
+    "dist": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/luckiest-guy": "^5.2.8",
+    "@fontsource/nunito": "^5.2.7",
+    "@reduxjs/toolkit": "^2.11.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-redux": "^9.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "electron": "^41.0.4",
+    "electron-builder": "^26.8.1",
+    "vite": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.pokemon.ability-randomizer",
+    "productName": "Pokemon Ability Randomizer",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}

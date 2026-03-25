@@ -1,0 +1,167 @@
+.ban-panel {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.9rem;
+  overflow: hidden;
+}
+
+.ban-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s;
+}
+
+.ban-panel-header:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ban-panel-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ban-count {
+  background: #EF3340;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.1rem 0.45rem;
+  border-radius: 1rem;
+  letter-spacing: 0;
+}
+
+.ban-panel-chevron {
+  font-size: 0.65rem;
+  color: #555;
+}
+
+.ban-panel-body {
+  border-top: 1px solid #2a2a2a;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ban-panel-toolbar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.ban-search {
+  flex: 1;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.88rem;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 0.5rem;
+  color: #f5f5f5;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.ban-search:focus {
+  border-color: #EF3340;
+}
+
+.clear-btn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: none;
+  border: 1px solid #333;
+  border-radius: 0.4rem;
+  color: #888;
+  cursor: pointer;
+  padding: 0.15rem 0.55rem;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.clear-btn:hover {
+  border-color: #EF3340;
+  color: #EF3340;
+}
+
+.ban-grid {
+  columns: 3;
+  column-gap: 0.4rem;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.ban-grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ban-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ban-grid::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+.ban-chip {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  border: 1px solid #333;
+  background: #111;
+  color: #aaa;
+  transition: border-color 0.12s, background 0.12s, color 0.12s;
+  break-inside: avoid;
+}
+
+.ban-chip:hover {
+  border-color: #EF3340;
+  color: #f5f5f5;
+}
+
+.ban-chip--banned {
+  background: #2a0000;
+  border-color: #EF3340;
+  color: #f87171;
+}
+
+.ban-chip--banned:hover {
+  background: #3a0000;
+}
+
+.ban-hint {
+  font-size: 0.85rem;
+  color: #555;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 480px) {
+  .ban-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 320px) {
+  .ban-grid {
+    columns: 1;
+  }
+}
