@@ -1,0 +1,32 @@
+Pokemon Ability Randomizer
+==========================
+Design by Vixzaill
+
+-- LINUX --
+
+Option A: Direct binary (fastest)
+  1. Install the required system library (one-time):
+       Arch / CachyOS / Manjaro:   sudo pacman -S webkit2gtk-4.1
+       Ubuntu / Debian:            sudo apt install libwebkit2gtk-4.1-0
+       Fedora:                     sudo dnf install webkit2gtk4.1
+  2. Run: ./pokemon-ability-randomizer
+
+Option B: Install via .deb (Debian / Ubuntu)
+  sudo dpkg -i "Pokemon Ability Randomizer_1.0.0_amd64.deb"
+  Then launch from your app menu or run: pokemon-ability-randomizer
+
+Option C: Install via .rpm (Fedora / openSUSE / RHEL)
+  sudo rpm -i "Pokemon Ability Randomizer-1.0.0-1.x86_64.rpm"
+  Then launch from your app menu or run: pokemon-ability-randomizer
+
+-- WINDOWS --
+
+  1. Open the folder containing the .exe and resources.neu
+  2. Double-click Launch.bat  (do NOT run the .exe directly)
+
+  If the app still doesn't open, install the WebView2 Runtime from Microsoft:
+  https://developer.microsoft.com/en-us/microsoft-edge/webview2/
+
+-- MAC --
+
+  Coming soon.
