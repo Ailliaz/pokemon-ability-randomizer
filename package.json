@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "dist:electron": "vite build && electron-builder",
-    "dist:neu": "vite build && neu build",
+    "dist:neu": "vite build && neu build && node scripts/postbuild-neu.mjs",
     "dist": "npm run dist:neu"
   },
   "devDependencies": {
